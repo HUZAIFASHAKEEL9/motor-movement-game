@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HCI Lab 2 — Fitts' Law</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="scanlines"></div>
+
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <span class="lab-id">HCI LAB 02</span>
+            <span class="sep">/</span>
+            <span class="lab-title">FITTS' LAW</span>
+        </div>
+        <div class="top-bar-right">
+            <span class="status-dot" id="statusDot"></span>
+            <span class="status-text" id="statusText">IDLE</span>
+        </div>
+    </div>
+
+    <div class="layout">
+
+        <!-- Left panel: controls -->
+        <aside class="panel panel-left">
+            <div class="panel-section">
+                <div class="panel-label">PARAMETERS</div>
+                <div class="control-row">
+                    <label class="ctrl-label">Target Size <span class="unit">W</span></label>
+                    <select id="sizeSelect" onchange="syncLabels()">
+                        <option value="80">Small — 80 px</option>
+                        <option value="126" selected>Medium — 126 px</option>
+                        <option value="180">Large — 180 px</option>
+                    </select>
+                </div>
+                <div class="control-row">
+                    <label class="ctrl-label">Distance <span class="unit">D</span></label>
+                    <select id="distanceSelect" onchange="syncLabels()">
+                        <option value="200">Near — 200 px</option>
+                        <option value="374" selected>Mid — 374 px</option>
+                        <option value="480">Far — 480 px</option>
+                    </select>
+                </div>
+                <div class="control-row">
+                    <label class="ctrl-label">Obstacle</label>
+                    <select id="obstacleSelect">
+                        <option value="off" selected>Off</option>
+                        <option value="on">On</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <div class="panel-label">ACTIONS</div>
+                <button class="btn btn-primary" onclick="startTask()">▶ START</button>
+                <button class="btn btn-ghost" onclick="resetTask()">↺ RESET</button>
+                <button class="btn btn-export" onclick="downloadData()">↓ EXPORT CSV</button>
+            </div>
+
+            <div class="panel-section">
+                <div class="panel-label">INDEX OF DIFFICULTY</div>
+                <div class="id-display">
+                    <span class="id-value" id="idValue">—</span>
+                    <span class="id-unit">bits</span>
+                </div>
+                <div class="id-formula">ID = log₂(D/W + 1)</div>
+                <div class="id-params">
+                    <span>W = <strong id="widthLabel">126</strong> px</span>
+                    <span>D = <strong id="distanceLabel">374</strong> px</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Center: game arena -->
+        <main class="arena-wrapper">
+            <div class="game-area" id="gameArea">
+                <!-- Corner accents -->
+                <div class="hud-corner hud-tl"></div>
+                <div class="hud-corner hud-tr"></div>
+                <div class="hud-corner hud-bl"></div>
+                <div class="hud-corner hud-br"></div>
+
+                <div class="crosshair-h"></div>
+                <div class="crosshair-v"></div>
+
+                <div id="player" class="player">
+                    <div class="player-inner">
+                        <span>P</span>
+                    </div>
+                </div>
+                <div id="target" class="target" style="display:none;">
+                    <div class="target-ring"></div>
+                    <span class="target-label">HIT</span>
+                </div>
+                <div id="obstacle" class="obstacle" style="display: none;"></div>
+
+                <div class="arena-hint" id="arenaHint">Configure &amp; press START</div>
+            </div>
+        </main>
+
+        <!-- Right panel: stats -->
+        <aside class="panel panel-right">
+            <div class="panel-section">
+                <div class="panel-label">LIVE STATS</div>
+
+                <div class="stat-block">
+                    <span class="stat-label">LIVES</span>
+                    <span class="stat-lives" id="lives">
+                        <span class="life">●</span><span class="life">●</span><span class="life">●</span>
+                    </span>
+                </div>
+
+                <div class="stat-block">
+                    <span class="stat-label">TRIAL</span>
+                    <span class="stat-big" id="trial">0</span>
+                </div>
+
+                <div class="stat-block">
+                    <span class="stat-label">LAST MT</span>
+                    <span class="stat-big accent" id="lastTime">—</span>
+                </div>
+
+                <div class="stat-block">
+                    <span class="stat-label">AVG MT</span>
+                    <span class="stat-big" id="avgTime">—</span>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <div class="panel-label">TRIAL LOG</div>
+                <div class="trial-log" id="trialLog">
+                    <span class="log-empty">No trials yet</span>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
